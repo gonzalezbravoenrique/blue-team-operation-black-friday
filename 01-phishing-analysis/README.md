@@ -1,18 +1,18 @@
-# Phishing analysis | A held order
+# Análisis de phishing · El aviso de pedido retenido
 
-**PH-01 · Worksheet 1 v2 · 25 November 2026 · High**
+**PH-01 · Ficha 1, versión 2 · 25 de noviembre de 2026 · Gravedad alta**
 
-The message posed as the retailer's logistics team and gave the recipient 24 hours to confirm a held order. Two links displayed the retailer's domain but pointed to a lookalike with a zero in place of the letter “o” and an extra delivery-related suffix.
+El mensaje suplantaba al equipo de logística de la tienda y daba al destinatario 24 horas para confirmar un pedido retenido. Los dos enlaces mostraban el dominio de la tienda, pero dirigían a otro que sustituía la letra «o» por un cero y añadía el sufijo «-envios».
 
-| Check | Observation recorded in the worksheet | Source locator |
+| Comprobación | Observación de la ficha | Referencia |
 | --- | --- | --- |
-| Sender identity | The envelope sender and reply-to used the lookalike domain. The visible sender used the retailer's domain. | Training EML, lines 13–15 |
-| Link destination | Both HTML targets differed from the visible order link. | EML, lines 61–65 |
-| Authentication | The receiver recorded `spf=fail`, `dkim=none` and `dmarc=none`. The sending host fell outside the envelope domain's published SPF authorization. | EML, lines 5–12 and supplied DNS record |
-| Domain age | The lookalike was registered on 20 November at 21:04:33 UTC, less than three days before the email. | Training WHOIS/DNS dossier, pp. 1–2 |
+| Identidad del remitente | El remitente visible utilizaba el dominio de la tienda. El remitente del sobre y la dirección de respuesta utilizaban el dominio que lo imitaba. | Archivo EML del ejercicio, líneas 13–15 |
+| Destino de los enlaces | En ambos enlaces, el destino definido en el HTML difería de la dirección que veía el destinatario. | EML, líneas 61–65 |
+| Autenticación | El servidor receptor registró `spf=fail`, `dkim=none` y `dmarc=none`. La política SPF del dominio del remitente del sobre no autorizaba al servidor que envió el mensaje. | EML, líneas 5–12, y registro DNS del ejercicio |
+| Antigüedad del dominio | El dominio que imitaba al de la tienda se registró el 20 de noviembre a las 21:04:33 UTC, menos de tres días antes del correo. | Documento de registro de dominios y DNS del ejercicio, págs. 1–2 |
 
-The analyst reviewed the EML as text and compared the headers and HTML with the supplied registration and DNS records. The attempt is documented. Whether the recipient clicked or disclosed credentials remains unknown.
+El analista abrió el EML como texto y contrastó las cabeceras y los enlaces HTML con los datos de registro del dominio y los registros DNS del ejercicio. La evidencia acredita el intento de phishing. Se desconoce si el destinatario hizo clic o entregó sus credenciales.
 
-**Proposed response.** Preserve the EML, block the lookalike domain in mail filtering, verify the order through an established channel and check account activity with the recipient.
+**Respuesta propuesta.** Conservar el EML, bloquear el dominio de suplantación en el filtro de correo, verificar el pedido por un canal conocido y revisar la actividad de la cuenta con su titular.
 
-[Evidence register](../evidence/README.md) · [Incident report](../04-incident-report/README.md)
+[Inventario de evidencias](../evidence/README.md) · [Informe del incidente](../04-incident-report/README.md)

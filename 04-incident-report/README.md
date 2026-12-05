@@ -1,30 +1,30 @@
-# Abeto & Co. | Incident report
+# Abeto & Co. · Informe del incidente
 
-**27 November 2026 · Enrique González Bravo · Fictional training case**
+**27 de noviembre de 2026 · Enrique González Bravo · Caso didáctico con datos ficticios**
 
-[Leer el expediente en español (PDF)](Expediente_Abeto_Co_portfolio.pdf)
+[Leer el expediente en PDF](Expediente_Abeto_Co_portfolio.pdf)
 
-## Executive assessment
+## Resumen ejecutivo
 
-The employee received a phishing email on 23 November. On 24 November, the same account made 287 distinct order lookups in an unusual overnight session. A separate lab exercise documented access to one order outside the employee's assignment. The findings support securing the account and correcting order-level access control. Credential theft, the identity of the operator and the number of customers affected remain open.
+El 23 de noviembre, un empleado recibió un correo de phishing. En la madrugada del día 24, su cuenta consultó 287 pedidos distintos durante una sesión anómala. Por separado, las capturas del laboratorio documentaron el acceso de un empleado a un pedido asignado a otra persona. Los hallazgos justifican proteger la cuenta y corregir el control de acceso a los pedidos. Queda por determinar si se sustrajeron credenciales, quién utilizó la cuenta y cuántos clientes pudieron verse afectados.
 
-| When | Finding or decision | Evidence |
+| Fecha y hora | Hecho documentado | Evidencia |
 | --- | --- | --- |
-| 20 November, 21:04:33 UTC | Registration of the lookalike domain | [PH-01](../01-phishing-analysis/README.md) |
-| 23 November, 16:47 CET | The employee received the held-order lure | [PH-01](../01-phishing-analysis/README.md) |
-| 24 November, 03:12:08–03:18:29 | Unusual session with 290 total requests, including 268 successful order lookups | [LOG-01](../02-log-analysis/README.md) |
-| Separate lab review | An employee could view another assignee's order | [WEB-01](../03-web-vulnerability/README.md) |
+| 20 de noviembre, 21:04:33 UTC | Se registró el dominio que imitaba al de la tienda. | [PH-01](../01-phishing-analysis/README.md) |
+| 23 de noviembre, 16:47 CET | El empleado recibió el falso aviso de pedido retenido. | [PH-01](../01-phishing-analysis/README.md) |
+| 24 de noviembre, 03:12:08–03:18:29 | La sesión anómala generó 290 peticiones. El panel atendió con éxito las consultas de 268 pedidos distintos. | [LOG-01](../02-log-analysis/README.md) |
+| Comprobación independiente en el laboratorio | Las capturas mostraron que un empleado podía ver un pedido asignado a otra persona. | [WEB-01](../03-web-vulnerability/README.md) |
 
-The access log does not identify its time zone. The case guide also mentions fraudulent follow-up emails to customers. The messages and sending traces were unavailable to the investigation.
+El registro de acceso no indica la zona horaria. La guía del caso también menciona correos fraudulentos enviados posteriormente a clientes. La investigación no dispuso de esos mensajes ni de sus trazas de envío.
 
-## Proposed response
+## Plan de respuesta propuesto
 
-| Priority | Action | Proposed owner |
+| Plazo | Medidas | Responsables propuestos |
 | --- | --- | --- |
-| Immediate | Preserve email, panel and identity records. Revoke active sessions, reset the affected credentials and require MFA before restoring access. Temporarily restrict access to order details and start assessing potential exposure. | IT, Security, Applications and data protection lead |
-| This week | Enforce authorization for each order and role. Correlate successful lookups with order assignments, session records and MFA events. | Engineering, IT and Security |
-| This month | Evaluate alerts for new source addresses and bursts of order lookups against normal traffic. Align SPF and DKIM, then roll out DMARC progressively. | Security and IT |
+| De inmediato | Conservar el correo y los registros del panel y del proveedor de identidad. Revocar las sesiones activas, restablecer las credenciales de la cuenta y exigir autenticación multifactor (MFA) antes de reactivar el acceso. Restringir temporalmente la consulta de pedidos y empezar a evaluar la posible exposición. | TI, Seguridad, Aplicaciones y responsable de protección de datos |
+| Esta semana | Aplicar controles de autorización por pedido y rol. Contrastar las consultas que recibieron respuesta satisfactoria con las asignaciones de pedidos, los registros de sesión y los eventos de MFA. | Desarrollo, TI y Seguridad |
+| Este mes | Evaluar con tráfico habitual las alertas por nuevas IP de origen y ráfagas de consultas. Alinear SPF y DKIM con el dominio remitente y desplegar DMARC de forma gradual. | Seguridad y TI |
 
-**Evidence still needed.** Confirm the session with the account holder and identity provider. Compare the returned order IDs with historical assignments. To assess the suspected follow-up fraud, compare affected order contacts with message recipients and delivery traces. The report proposes these steps. Their execution is unverified.
+**Comprobaciones pendientes.** Validar la sesión con el titular de la cuenta y el proveedor de identidad. Cruzar los identificadores de los pedidos devueltos con el historial de asignaciones. Para investigar el posible fraude posterior, contrastar los datos de contacto de esos pedidos con los destinatarios de los correos y sus trazas de envío. La ejecución de estas medidas queda pendiente de verificación.
 
-[Evidence register](../evidence/README.md)
+[Inventario de evidencias](../evidence/README.md)

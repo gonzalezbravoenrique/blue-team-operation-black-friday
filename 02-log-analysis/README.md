@@ -1,18 +1,18 @@
-# Access log investigation | An unusual overnight session
+# Análisis de los registros de acceso · Una sesión de madrugada
 
-**LOG-01 · Worksheet 2 · 26 November 2026 · High**
+**LOG-01 · Ficha 2 · 26 de noviembre de 2026 · Gravedad alta**
 
-The exercise CSV contained 445 records dated 16–24 November. The account's usual profile comprised 49 daytime records from a single source, using Chrome on Windows. The overnight session came from a different source using Firefox on Linux. All times below are as recorded on 24 November 2026. The CSV omits the time zone.
+El CSV del ejercicio contenía 445 registros del 16 al 24 de noviembre. El patrón habitual de la cuenta comprendía 49 registros diurnos desde un mismo origen, con Chrome y Windows. La sesión de madrugada procedía de otro origen y utilizó Firefox y Linux. Las horas de la tabla corresponden al 24 de noviembre de 2026, tal como figuran en el CSV. El archivo no indica la zona horaria.
 
-| Time | Recorded activity | CSV lines, including header |
+| Hora | Actividad registrada | Líneas del CSV, contando la cabecera |
 | --- | --- | --- |
-| 03:12:08 | Successful sign-in | 147 |
-| 03:12:31 | Order list requested | 148 |
-| 03:12:41–03:18:19 | 287 distinct orders requested. 268 returned HTTP 200 and 19 returned HTTP 404. | 149–435 |
-| 03:18:29 | Sign-out. The complete session comprised 290 requests in 6 min 21 s. | 436 |
+| 03:12:08 | Inicio de sesión correcto. | 147 |
+| 03:12:31 | Consulta de la lista de pedidos. | 148 |
+| 03:12:41–03:18:19 | Se consultaron 287 pedidos distintos. El panel devolvió 268 respuestas HTTP 200 y 19 respuestas HTTP 404. | 149–435 |
+| 03:18:29 | Cierre de sesión. En total se registraron 290 peticiones en 6 min 21 s. | 436 |
 
-**Detection proposed in the worksheet.** Alert when one account requests at least 30 distinct orders within 60 seconds from an IP absent from its previous eight days of activity. Include 404 responses in the count. Applied retrospectively to this dataset, the condition was met at **03:13:13** (line 178), after 30 distinct orders in 32 seconds. The usual source reached at most one distinct order per account in a 60-second window.
+**Regla de detección propuesta.** Generar una alerta cuando una cuenta consulte al menos 30 pedidos distintos en 60 segundos desde una IP que no haya utilizado en los ocho días previos. El recuento incluye las respuestas 404. Al evaluar la regla sobre los registros del ejercicio, el umbral se alcanzó a las **03:13:13** (línea 178), con 30 pedidos distintos en 32 segundos. Desde el origen habitual, el máximo observado fue de un pedido distinto por cuenta en cualquier intervalo de 60 segundos.
 
-**Assessment.** The changes in source, environment, timing and volume support probable unauthorized use. The worksheet recommends checking authorized automation, VPN use and on-call activity with the account holder and IT. The access log records status codes without response bodies. The operator, the number of people affected and any copying of data remain unconfirmed.
+**Valoración.** El cambio simultáneo de origen, entorno, horario y volumen apunta a un probable uso no autorizado. La ficha propone consultar al titular y al equipo de TI para comprobar si hubo una automatización autorizada, una conexión por VPN o trabajo de guardia. El registro recoge los códigos de estado y carece de los cuerpos de respuesta. Quedan por determinar quién utilizó la cuenta, cuántas personas pudieron verse afectadas y si se copiaron datos.
 
-[Evidence register](../evidence/README.md) · [Incident report](../04-incident-report/README.md)
+[Inventario de evidencias](../evidence/README.md) · [Informe del incidente](../04-incident-report/README.md)

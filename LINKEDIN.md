@@ -1,13 +1,13 @@
-# LinkedIn credential
+# Credencial para LinkedIn
 
-| Field | Value |
+| Campo | Valor |
 | --- | --- |
-| Name | Desafío Ciber Fin de Año – Operación Black Friday |
-| Issuer | Securiters Academy |
-| Issue date | November 2026 |
-| Expiration | Not specified |
-| Credential ID | As printed on the [original certificate](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf) |
-| Issuer verification URL | Not provided |
-| Suggested skills | Phishing Analysis, Log Analysis, Web Security, Vulnerability Assessment, Incident Investigation |
+| Nombre | Desafío Ciber Fin de Año – Operación Black Friday |
+| Entidad emisora | Securiters Academy |
+| Fecha de expedición | Noviembre de 2026 |
+| Fecha de caducidad | Sin especificar |
+| Identificador de la credencial | Figura en el [certificado original](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf). |
+| URL de verificación del emisor | La entidad no facilitó una URL. |
+| Aptitudes sugeridas | Análisis de phishing, análisis de registros, seguridad web, evaluación de vulnerabilidades e investigación de incidentes. |
 
-[Public portfolio evidence](README.md) · [Certificate of completion (PDF)](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf)
+[Documentación pública del caso](README.md) · [Certificado de finalización (PDF)](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf)
