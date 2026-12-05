@@ -1,33 +1,33 @@
 # Operation Black Friday | Blue Team Case Study
 
-**Securiters Academy — Desafío Ciber Fin de Año 2026**
+**Enrique González Bravo · Securiters Academy · Desafío Ciber Fin de Año 2026**
 
-Certificate of completion issued on 26 November 2026; completion confirmed by the academy on 1 December 2026. Three-day practical challenge.
+[Certificado de finalización (PDF)](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf) · [Expediente del incidente en español (PDF)](04-incident-report/Expediente_Abeto_Co_portfolio.pdf) · [Evidence register](evidence/README.md)
 
-## Overview
-The academy confirms completion of a phishing analysis, investigation of attacker activity in access logs, and verification of web vulnerabilities in a personal lab. The certificate identifies the methodology as **Investigate, Verify and Document** (Investigar, Comprobar y Documentar).
+Abeto & Co. is a fictional retailer. On 23 November, an employee received a spoofed order notice. The next morning the order panel logged 287 distinct order lookups under the employee's account. A separate review of lab screenshots showed a signed-in employee viewing one order assigned to a colleague. The investigation leaves open how the session was obtained and how many customers, if any, were affected.
 
-This is a training case, not a production incident or an independent SOC professional certification. Individual technical findings have not yet been incorporated.
+## Findings
+
+| Investigation | Documented result | Severity in the submitted report |
+| --- | --- | --- |
+| [Phishing email](01-phishing-analysis/README.md) | The visible link and its HTML destination differed. The receiver recorded an SPF failure for the sending domain. | High |
+| [Access logs](02-log-analysis/README.md) | 290 requests in 6 min 21 s. Of 287 distinct orders requested, 268 returned HTTP 200 and 19 returned HTTP 404. | High |
+| [Order-level access control](03-web-vulnerability/README.md) | A lab screenshot showed another employee's assigned order and customer contact details. | Critical in the exercise |
+
+The [incident report](04-incident-report/README.md) brings the findings together, identifies the evidence needed to establish causation, and records the proposed response.
 
 ## Investigation workflow
+
 ```mermaid
 flowchart TD
- A[Phishing analysis] --> B[Access log investigation]
- B --> C[Web vulnerability verification in lab]
- C --> D[Evidence and reporting]
+    A["Email headers and HTML"] --> B["Phishing finding"]
+    C["Account baseline and access logs"] --> D["Session timeline"]
+    E["Lab screenshots"] --> F["Authorization finding"]
+    B --> G["Incident assessment"]
+    D --> G
+    F --> G
 ```
-Conceptual workflow, not a verified attack timeline.
 
-## Case documentation
-- [Phishing analysis](01-phishing-analysis/README.md)
-- [Log analysis](02-log-analysis/README.md)
-- [Web vulnerability assessment](03-web-vulnerability/README.md)
-- [Incident report](04-incident-report/README.md)
-- [Evidence register](evidence/README.md)
-- [LinkedIn credential fields](LINKEDIN.md)
+## Certification
 
-## Skills
-Phishing analysis, access log investigation and web vulnerability verification are supported by the completion certificate. Incident investigation, Blue Team and SOC operations are proposed professional mappings, not separate credentials.
-
-## Source and limitations
-Source: Securiters Academy completion certificate and academic director's confirmation email. Private correspondence, certificate identifier and original PDF are deliberately excluded. No tools, indicators, CVEs, scores or individual findings are claimed without evidence.
+Securiters Academy issued the [completion certificate](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf) on **26 November 2026** and confirmed completion on **1 December 2026**. The three-day challenge covered phishing analysis, access log investigation and web vulnerability verification using *Investigar, Comprobar y Documentar*. [LinkedIn credential fields](LINKEDIN.md).
