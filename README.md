@@ -29,5 +29,3 @@ De las 287 consultas de detalle, **268 recibieron HTTP 200** y **19 recibieron H
 | :--- | :--- |
 | [![Vista previa de las dos páginas del expediente público](assets/readme/expediente.png)](04-incident-report/Expediente_Abeto_Co_portfolio.pdf) | [![Vista previa del certificado de Enrique González Bravo](assets/readme/certificado.png)](certificates/Certificado_Desafio_Ciber_Enrique_Gonzalez_Bravo.pdf) |
 | Edición pública en español. Incluye la cronología, las tres fichas y las medidas propuestas. | Certificado original del **Desafío Ciber Fin de Año**, expedido el **26 de noviembre de 2026**. |
-
-El reto duró tres días y siguió el método *Investigar, Comprobar y Documentar*. La academia confirmó su finalización el 1 de diciembre de 2026. [Ficha de la credencial para LinkedIn](LINKEDIN.md).
